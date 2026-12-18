@@ -1,6 +1,6 @@
 import React, { useState, useContext, useEffect } from "react";
 import {
-  BrowserRouter as Router, Route, Routes, useLocation, Navigate
+  BrowserRouter as Router, Route, Routes, useLocation, Navigate, Outlet
 } from "react-router-dom";
 import "./App.css";
 import Viewer from "./containers/Viewer/Viewer";
@@ -48,7 +48,6 @@ export const ThemeContext = React.createContext();
 const AppContent = ({ appState, setAppState, lightMode, setLightMode }) => {
   const location = useLocation();
   const isWidgetRoute = location.pathname === '/widget' || location.pathname === '/widget-landing';
-  const is3DViewerRoute = location.pathname === '/3dviewer' || location.pathname === '/3dplay' || location.pathname === '/escape-room-3d';
   // const { user } = useAuth(); // not currently needed here
 
   const getHeaderBackground = () => {
@@ -75,58 +74,71 @@ const AppContent = ({ appState, setAppState, lightMode, setLightMode }) => {
     }
   };
 
+  const headerStyle = {
+    background: getHeaderBackground(),
+    color: lightMode === 'dark' ? '#fff' : '#1F2937',
+  };
+
+  // The splash ("/" and any unknown path) stands alone: no top bar, no footer.
+  const splash = (
+    <div style={{ ...headerStyle, minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      <Home/>
+    </div>
+  );
+
   return (
     <div className="App">
-      {!is3DViewerRoute && <Topbar />}
-      {!is3DViewerRoute ? (
-        <header className="App-header" style={{
-          background: getHeaderBackground(),
-          color: lightMode === 'dark' ? '#fff' : '#1F2937',
-          marginTop: '20px'
-        }}>
-          <Routes>
-            <Route path="/minigames" element={<Minigames/>} />
-            <Route path="/viewer" element={<Viewer onChange={setAppState}/>} />
-            <Route path="/" element={<Home/>} />
-            <Route path="/memory" element={<Memory/>} />
-            <Route path="/words" element={<WordTable/>}/>
-            <Route path="/series" element={<Series/>}/>
-            <Route path="/playground" element={<Play/>}/>
-            <Route path="/play" element={<Play/>}/>
-            <Route path="/changelog" element={<Changelog/>}/>
-            <Route path="/boggle" element={<Boggle/>}/>
-            <Route path="/puzzle" element={<Puzzle/>}/>
-            <Route path="/sandbox" element={<Sandbox/>}/>
-            <Route path="/widget" element={<WidgetPage/>}/>
-            <Route path="/widget-landing" element={<WidgetLanding/>}/>
-            <Route path="/submit-game" element={<SubmitGame/>}/>
-            <Route path="/admin-submissions" element={<AdminSubmissions/>}/>
-            <Route path="/about" element={<About/>} />
-            <Route path="/test-theo-shake" element={<TestTheoShake/>} />
-            <Route path="/test-mind-blow" element={<TestMindBlow />} />
-            <Route path="/jigsaw" element={<Jigsaw />} />
-            <Route path="/test-jigsaw" element={<Jigsaw />} />
-            <Route path="/player/:playerId" element={<PlayerProfile />} />
-            <Route path="/tournament/:tournamentId" element={<Tournament />} />
-            <Route path="/tournaments" element={<Tournaments />} />
-            <Route path="/players" element={<Navigate to="/tournaments?view=players" replace />} />
-            <Route path="/profile" element={<Profile />} />
-            <Route path="/camera-scan" element={<CameraScan />} />
-            <Route path="/multiplayer" element={<MultiplayerLobby />} />
-            <Route path="/multiplayer/:gameCode" element={<MultiplayerGame />} />
-            <Route path="/escape-room" element={<EscapeRoom />} />
-            <Route path="/snakes" element={<Snakes />} />
-            <Route path="*" element={<Home/>} />
-          </Routes>
-        </header>
-      ) : (
-        <Routes>
+      <Routes>
+        <Route path="/" element={splash} />
+        <Route path="*" element={splash} />
+
+        <Route element={<><Outlet/><Footer/></>}>
           <Route path="/3dviewer" element={<Scrabble3D/>}/>
           <Route path="/3dplay" element={<Scrabble3DPlay/>}/>
           <Route path="/escape-room-3d" element={<EscapeRoomDemo/>}/>
-        </Routes>
-      )}
-      {!isWidgetRoute && <Footer></Footer>}
+        </Route>
+
+        <Route element={
+          <>
+            <Topbar />
+            <header className="App-header" style={{ ...headerStyle, marginTop: '20px' }}>
+              <Outlet/>
+            </header>
+            {!isWidgetRoute && <Footer/>}
+          </>
+        }>
+          <Route path="/minigames" element={<Minigames/>} />
+          <Route path="/viewer" element={<Viewer onChange={setAppState}/>} />
+          <Route path="/memory" element={<Memory/>} />
+          <Route path="/words" element={<WordTable/>}/>
+          <Route path="/series" element={<Series/>}/>
+          <Route path="/playground" element={<Play/>}/>
+          <Route path="/play" element={<Play/>}/>
+          <Route path="/changelog" element={<Changelog/>}/>
+          <Route path="/boggle" element={<Boggle/>}/>
+          <Route path="/puzzle" element={<Puzzle/>}/>
+          <Route path="/sandbox" element={<Sandbox/>}/>
+          <Route path="/widget" element={<WidgetPage/>}/>
+          <Route path="/widget-landing" element={<WidgetLanding/>}/>
+          <Route path="/submit-game" element={<SubmitGame/>}/>
+          <Route path="/admin-submissions" element={<AdminSubmissions/>}/>
+          <Route path="/about" element={<About/>} />
+          <Route path="/test-theo-shake" element={<TestTheoShake/>} />
+          <Route path="/test-mind-blow" element={<TestMindBlow />} />
+          <Route path="/jigsaw" element={<Jigsaw />} />
+          <Route path="/test-jigsaw" element={<Jigsaw />} />
+          <Route path="/player/:playerId" element={<PlayerProfile />} />
+          <Route path="/tournament/:tournamentId" element={<Tournament />} />
+          <Route path="/tournaments" element={<Tournaments />} />
+          <Route path="/players" element={<Navigate to="/tournaments?view=players" replace />} />
+          <Route path="/profile" element={<Profile />} />
+          <Route path="/camera-scan" element={<CameraScan />} />
+          <Route path="/multiplayer" element={<MultiplayerLobby />} />
+          <Route path="/multiplayer/:gameCode" element={<MultiplayerGame />} />
+          <Route path="/escape-room" element={<EscapeRoom />} />
+          <Route path="/snakes" element={<Snakes />} />
+        </Route>
+      </Routes>
     </div>
   );
 };
