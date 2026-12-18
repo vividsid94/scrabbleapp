@@ -1,4 +1,5 @@
 // Original homepage disabled — see Home.original.js to restore.
-import SiteClosed from './SiteClosed';
+// SiteClosed.js is the previous "reboot coming soon" screen.
+import WhiffersSplash from './WhiffersSplash';
 
-export default SiteClosed;
+export default WhiffersSplash;

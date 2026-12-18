@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "scrabbleapp",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["cross-env", "BROWSER=none", "react-scripts", "start"],
+      "port": 3000
+    }
+  ]
+}
