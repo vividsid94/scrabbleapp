@@ -18,67 +18,52 @@
     node_bundler = "esbuild"
     external_node_modules = ["aws-sdk"]
 
-# Configure specific functions with higher limits
-# Memory options: 1024, 2048, 3008, 10240 MB
+# Configure specific functions with longer timeouts (memory uses the plan default)
 # Timeout options: 10, 30, 60 seconds
 [functions.botLogic]
     timeout = 30
-    memory = 3008
 
 [functions.topeBot]
     timeout = 30
-    memory = 2048
 
 [functions.getTopMoves]
     timeout = 30
-    memory = 3008
 
 [functions.generateMoves]
     timeout = 30
-    memory = 3008
 
 [functions.getBoardControl]
     timeout = 20
-    memory = 2048
 
 [functions.gameLogic]
     timeout = 15
-    memory = 2048
 
 [functions.studyLogic]
     timeout = 20
-    memory = 2048
 
 [functions.loadDictionary]
     timeout = 10
-    memory = 1024
 
 [functions.loadBoggleDictionary]
     timeout = 10
-    memory = 1024
 
 [functions.scanBoard]
     timeout = 45
-    memory = 1024
 
 [functions.proxy]
     timeout = 15
-    memory = 1024
 
 [functions.getTopPlayers]
     timeout = 15
-    memory = 1024
 
 [functions.multiplayerGame]
     timeout = 15
-    memory = 1024
 
 # Keeps the Railway-hosted bot move-generator warm so it doesn't cold-start
 # (runs every 10 minutes, regardless of site traffic)
 [functions.pingBotService]
     schedule = "*/10 * * * *"
     timeout = 15
-    memory = 1024
 
 [[redirects]]
   from = "/api/*"
